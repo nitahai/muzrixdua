@@ -904,8 +904,8 @@ html:not([data-theme="light"]) body{
   :root{--sidebar-w:clamp(248px,15vw,290px)}
   #app{padding:16px;gap:20px;height:100dvh}
   #sidebar{padding:28px 24px}
-  .logo{gap:10px;font-size:24px;font-weight:800;padding:0 0 38px}
-  .logo img{width:28px;height:28px}
+  .logo{gap:12px;font-size:28px;font-weight:800;padding:0 0 38px}
+  .logo img{width:58px;height:44px;object-fit:cover}
   .nav-btn{gap:14px;padding:15px 12px;font-size:15px;font-weight:600;color:#8b8b8b;border-radius:12px}
   .nav-btn svg{width:20px;height:20px}
   .nav-btn.active,.nav-btn.nav-small.active,.side-pl.active{background:rgba(255,255,255,.1);color:#fff}
