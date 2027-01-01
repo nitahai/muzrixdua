@@ -785,8 +785,8 @@ function browseHTML(d, params){
     html += kind === 'Artis'
       ? `<div class="detail-actions artist-actions">
           <button class="btn-circle" data-action="shuffle-ctx" data-reg="${playId}" aria-label="Acak" title="Acak">${I.shuffle}</button>
-          <button class="btn-putar" data-action="play-ctx" data-reg="${playId}">${I.play} Putar</button>
-          <button class="btn-follow ${followed ? 'following' : ''}" data-action="follow-artist" data-reg="${reg({ artist: { id: params.id, name: artistName, thumbnail: h.thumbnail || '' } })}">${followed ? 'Mengikuti' : 'Ikuti'}</button>
+          <button class="btn-putar" data-action="play-ctx" data-reg="${playId}">${(S.playing && S.current && ctx.some(t => t.videoId === S.current.videoId)) ? I.pause + ' Jeda' : I.play + ' Putar'}</button>
+          <button class="btn-follow ${followed ? 'following' : ''}" data-action="follow-artist" data-reg="${reg({ artist: { id: params.id, name: artistName, thumbnail: h.thumbnail || '' } })}">${I.plus}<span>${followed ? 'Mengikuti' : 'Ikuti'}</span></button>
         </div>`
       : `<div class="detail-actions">
           <button class="btn-play-big" data-action="play-ctx" data-reg="${playId}" aria-label="Putar">${I.play}</button>
@@ -1446,6 +1446,12 @@ function syncPlayUI(){
   $('#fpPlay').innerHTML = icon;
   $('#miniPlay').innerHTML = icon;
   document.querySelectorAll('.btn-play-big').forEach(b => { b.innerHTML = icon; b.setAttribute('aria-label', S.playing ? 'Jeda' : 'Putar'); });
+  document.querySelectorAll('.btn-putar').forEach(b => {
+    const d = REG.get(Number(b.dataset.reg));
+    const inCtx = d && d.ctx && S.current && d.ctx.some(t => t.videoId === S.current.videoId);
+    const on = !!(inCtx && S.playing);
+    b.innerHTML = (on ? I.pause : I.play) + ' ' + (on ? 'Jeda' : 'Putar');
+  });
   $('#btnPlay').setAttribute('aria-label', S.playing ? 'Jeda' : 'Putar');
   if ('mediaSession' in navigator){
     try{ navigator.mediaSession.playbackState = S.playing ? 'playing' : 'paused'; }catch{}
