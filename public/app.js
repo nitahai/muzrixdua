@@ -492,7 +492,7 @@ function navigate(view, params = {}, push = true){
   document.body.dataset.view = view;
   document.body.classList.toggle('auth-mode', view === 'auth');
   const mt = document.getElementById('mobileTitle');
-  if (mt) mt.textContent = view === 'settings' ? 'Pengaturan' : 'Perpustakaan';
+  if (mt) mt.textContent = view === 'settings' ? 'Pengaturan' : view === 'artists' ? 'Artis Diikuti' : 'Perpustakaan';
   S.viewPlaylistId = view === 'playlist' ? params.id : null;
   renderNav();
   $('#content').scrollTop = 0; const mn = $('#main'); if (mn) mn.scrollTop = 0;

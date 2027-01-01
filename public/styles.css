@@ -1098,6 +1098,10 @@ html:not([data-theme="light"]) body{
   #btnProfile img{width:100%;height:100%;object-fit:cover;border-radius:50%}
   body:not([data-view="home"]) #mobileHead,body:not([data-view="home"]) #btnStatsMobile{display:none}
   body[data-view="search"] #btnSettings,body[data-view="search"] #btnProfile{display:none!important}
+  body[data-view="artists"] #searchWrap,body[data-view="artists"] #btnSettings,body[data-view="artists"] #btnProfile{display:none!important}
+  body[data-view="artists"] #topbar{justify-content:flex-start}
+  body[data-view="artists"] #mobileTitle{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;margin-right:auto}
+  body[data-view="artists"] .view-title{display:none!important}
   #content{padding:78px 16px 190px}
   .view-title{display:none}
   body[data-view="moods"] .view-title,body[data-view="charts"] .view-title,body[data-view="artists"] .view-title,body[data-view="history"] .view-title,body[data-view="stats"] .view-title,body[data-view="playlists"] .view-title{display:block;font-size:28px;line-height:1.2;margin:4px 0 20px}
