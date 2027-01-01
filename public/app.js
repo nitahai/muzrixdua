@@ -2428,11 +2428,28 @@ function bindControls(){
     if (ytReady && yt){ try{ if (!S.muted) yt.unMute(); yt.setVolume(S.volume); }catch{} }
     paintRange(vol); syncMuteUI();
   });
-  $('#btnMute').onclick = () => {
+  const volPopup = $('#volPopup');
+  const syncVolPopup = () => {
+    const pct = $('#volPct'); if (pct) pct.textContent = (S.muted ? 0 : S.volume) + '%';
+    const tg = $('#btnMuteToggle'); if (tg) tg.textContent = S.muted ? 'Bunyikan' : 'Bisukan';
+  };
+  syncVolPopup();
+  vol.addEventListener('input', syncVolPopup);
+  $('#btnMute').onclick = e => {
+    e.stopPropagation();
+    if (volPopup) volPopup.hidden = !volPopup.hidden;
+    syncVolPopup();
+  };
+  const muteToggle = $('#btnMuteToggle');
+  if (muteToggle) muteToggle.onclick = e => {
+    e.stopPropagation();
     S.muted = !S.muted;
     if (ytReady && yt) yt.setVolume(S.muted ? 0 : S.volume);
-    syncMuteUI();
+    syncMuteUI(); syncVolPopup();
   };
+  document.addEventListener('click', e => {
+    if (volPopup && !volPopup.hidden && !volPopup.contains(e.target)) volPopup.hidden = true;
+  });
   $('#btnBack').onclick = () => history.back();
   $('#btnFwd').onclick = () => history.forward();
 }

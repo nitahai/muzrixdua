@@ -111,7 +111,7 @@
     <button class="ctl-btn" id="btnHq" aria-label="Kualitas HQ" title="Kualitas HQ">HQ</button>
     <button class="ctl-btn" id="btnDownload" aria-label="Unduh MP3" title="Unduh MP3"></button>
     <button class="ctl-btn" id="btnMute" aria-label="Bisukan" title="Bisukan"></button>
-    <input type="range" id="volRange" min="0" max="100" value="80" aria-label="Volume">
+    <div id="volPopup" hidden><div class="vol-head"><span>Volume</span><b id="volPct">80%</b></div><input type="range" id="volRange" min="0" max="100" value="80" aria-label="Volume"><button id="btnMuteToggle">Bisukan</button></div>
   </div>
   <div id="miniBtns">
     <button class="heart-btn" id="miniLike" aria-label="Sukai lagu ini" title="Sukai"></button>
