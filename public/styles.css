@@ -1116,7 +1116,7 @@ html:not([data-theme="light"]) body{
   .view-title{display:none}
   body[data-view="moods"] .view-title,body[data-view="charts"] .view-title,body[data-view="artists"] .view-title,body[data-view="history"] .view-title,body[data-view="stats"] .view-title,body[data-view="playlists"] .view-title{display:block;font-size:28px;line-height:1.2;margin:4px 0 20px}
   /* hero dengan intipan kartu berikutnya */
-  .hero{margin-right:36px;padding:26px 24px;border-radius:26px;min-height:0}
+  .hero{margin-right:36px;padding:26px 24px;border-radius:26px;min-height:0;background:linear-gradient(90deg,rgba(2,11,24,.55),rgba(2,11,24,.15) 55%,rgba(2,11,24,.05)),url("https://res.cloudinary.com/dlkbwg9dz/image/upload/v1798818815/background-natural_uk0e8f.png") center/cover no-repeat}
   .hero::after{content:"";position:absolute;top:0;right:-36px;width:24px;height:100%;border-radius:26px 0 0 26px;background:linear-gradient(160deg,#0a4d8f,#041a33)}
   .hero h2{font-size:25px}
   .hero p{font-size:14px}
