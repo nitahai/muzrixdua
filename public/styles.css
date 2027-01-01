@@ -1158,4 +1158,15 @@ html:not([data-theme="light"]) body{
   #bottomNav button svg{width:23px;height:23px}
   #bottomNav button.active{color:#fff}
   #toast{bottom:calc(172px + env(safe-area-inset-bottom))}
+  /* pemutar penuh mobile: progress+kedua waktu di atas Pratinjau lirik */
+  .fp-top{order:1}
+  .fp-cover{order:2}
+  .fp-meta{order:3}
+  .fp-controls{order:4;margin-bottom:18px}
+  .fp-progress{order:5;margin-bottom:20px}
+  .fp-tools{order:6}
+  .fp-tabs{order:7}
+  #fpBody{order:8}
+  .fp-controls .btn-play{width:72px;height:72px;min-width:72px;min-height:72px;flex:0 0 72px;aspect-ratio:1;border-radius:50%}
+  .fp-controls .btn-play svg{width:32px;height:32px;flex:none}
 }
