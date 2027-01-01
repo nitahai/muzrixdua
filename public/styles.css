@@ -1011,4 +1011,18 @@ html:not([data-theme="light"]) body{
   body:not([data-view="browse"]):not([data-view="playlist"]) .hist-btn{display:none}
   .row .icon-btn{opacity:.65}
   .row:hover .icon-btn{opacity:1}
+  /* mini bar desktop seperti referensi: sedikit tombol saja */
+  #player{grid-template-columns:minmax(220px,1fr) minmax(420px,2.2fr) 120px;padding:0 28px;height:84px}
+  #npLike,#btnLyrics,#btnPip,#btnHq,#btnDownload,#volRange{display:none!important}
+  .np{gap:14px}
+  #npCover{width:48px;height:48px;border-radius:50%}
+  .np .t{font-size:15px;font-weight:700}
+  .np .a{font-size:13px;color:#9a9a9a;margin-top:2px}
+  .controls{gap:2px}
+  .ctl-row{gap:22px}
+  .progress-row{max-width:none;width:100%;gap:14px}
+  .progress-row .time{font-size:12px;color:#9a9a9a;min-width:38px}
+  .player-right{gap:14px}
+  #btnQueue,#btnMute{width:40px;height:40px;color:#e5e5e5}
+  #btnQueue svg,#btnMute svg{width:24px;height:24px}
 }
