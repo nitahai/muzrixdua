@@ -1012,7 +1012,9 @@ html:not([data-theme="light"]) body{
   .row .icon-btn{opacity:.65}
   .row:hover .icon-btn{opacity:1}
   /* mini bar desktop seperti referensi: sedikit tombol saja */
-  #player{grid-template-columns:minmax(220px,1fr) minmax(420px,2.2fr) 120px;padding:0 28px;height:84px}
+  #player{display:flex;align-items:center;padding:0 28px;height:84px}
+  .controls{position:absolute;left:50%;transform:translateX(-50%);width:min(760px,54%)}
+  .player-right{margin-left:auto}
   #npLike,#btnLyrics,#btnPip,#btnHq,#btnDownload,#volRange{display:none!important}
   .np{gap:14px}
   #npCover{width:48px;height:48px;border-radius:50%}
