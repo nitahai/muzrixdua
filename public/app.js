@@ -48,9 +48,18 @@ const I = {
 };
 
 /* ---------- state ---------- */
+try{
+  for (const k of Object.keys(localStorage)){
+    if (k.startsWith('rich' + 'music.')){
+      const nk = 'muzrixstream.' + k.slice(10);
+      if (localStorage.getItem(nk) === null) localStorage.setItem(nk, localStorage.getItem(k));
+      localStorage.removeItem(k);
+    }
+  }
+}catch{}
 const store = {
-  get(k, d){ try{ const v = JSON.parse(localStorage.getItem('richmusic.'+k)); return v ?? d; }catch{ return d; } },
-  set(k, v){ try{ localStorage.setItem('richmusic.'+k, JSON.stringify(v)); }catch{}
+  get(k, d){ try{ const v = JSON.parse(localStorage.getItem('muzrixstream.'+k)); return v ?? d; }catch{ return d; } },
+  set(k, v){ try{ localStorage.setItem('muzrixstream.'+k, JSON.stringify(v)); }catch{}
     if (typeof scheduleSync === 'function' && !['authToken','authEmail','authApi'].includes(k)) scheduleSync(); },
 };
 /* ---------- akun: mode tamu (localStorage) / login (D1 via Worker) ---------- */
@@ -61,7 +70,7 @@ const ANALYTICS_API = 'https://muzrix-analistik.iqjnyjtnw-b23.workers.dev';
 const authApi = () => AUTH_API;
 const authToken = () => store.get('authToken', '');
 let currentProfile = null;
-try{ localStorage.removeItem('richmusic.profile'); }catch{}
+try{ localStorage.removeItem('muzrixstream.profile'); }catch{}
 const getProfile = () => (authToken() && currentProfile) ? currentProfile : {};
 function collectData(){
   const d = {};
@@ -108,14 +117,14 @@ function mergeData(remote, local){
 function applyData(d){
   if (!d) return;
   currentProfile = d.profile || null;
-  try{ localStorage.removeItem('richmusic.profile'); }catch{}
+  try{ localStorage.removeItem('muzrixstream.profile'); }catch{}
   const defaults = { favorites: [], played: [], playlists: [], imported: [], searchHistory: [], stats: {}, followedArtists: [], savedAlbums: [], followedPlaylists: [] };
   for (const k of SYNC_KEYS){
     if (k === 'profile') continue;
     const v = (d[k] !== null && d[k] !== undefined) ? d[k] : defaults[k];
     try{
-      if (v === undefined) localStorage.removeItem('richmusic.'+k);
-      else localStorage.setItem('richmusic.'+k, JSON.stringify(v));
+      if (v === undefined) localStorage.removeItem('muzrixstream.'+k);
+      else localStorage.setItem('muzrixstream.'+k, JSON.stringify(v));
     }catch{}
   }
   S.favorites = store.get('favorites', []); S.played = store.get('played', []);
@@ -140,7 +149,7 @@ async function authFetch(path, opts = {}){
   const d = await r.json().catch(() => ({}));
   if (!r.ok){
     if (r.status === 401 && path === '/data' && authToken()){
-      currentProfile = null; try{ localStorage.removeItem('richmusic.authToken'); localStorage.removeItem('richmusic.authEmail'); localStorage.removeItem('richmusic.profile'); }catch{}
+      currentProfile = null; try{ localStorage.removeItem('muzrixstream.authToken'); localStorage.removeItem('muzrixstream.authEmail'); localStorage.removeItem('muzrixstream.profile'); }catch{}
       toast('Sesi login habis. Masuk lagi di Pengaturan > Akun agar data tersinkron.', true);
       if (S.view === 'settings') renderView('settings', {});
     }
@@ -2184,7 +2193,7 @@ document.addEventListener('click', e => {
     clearTimeout(syncTimer);
     const finish = () => {
       currentProfile = null;
-      try{ localStorage.removeItem('richmusic.authToken'); localStorage.removeItem('richmusic.authEmail'); localStorage.removeItem('richmusic.profile'); }catch{}
+      try{ localStorage.removeItem('muzrixstream.authToken'); localStorage.removeItem('muzrixstream.authEmail'); localStorage.removeItem('muzrixstream.profile'); }catch{}
       toast('Keluar. Kamu kembali ke mode tamu.');
       renderView('settings', {});
     };
