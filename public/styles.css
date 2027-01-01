@@ -909,6 +909,11 @@ html:not([data-theme="light"]) body{
   .nav-btn{gap:14px;padding:15px 12px;font-size:15px;font-weight:600;color:#8b8b8b;border-radius:12px}
   .nav-btn svg{width:20px;height:20px}
   .nav-btn.active,.nav-btn.nav-small.active,.side-pl.active{background:rgba(255,255,255,.1);color:#fff}
+  .detail-actions.artist-actions .btn-follow{width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;background:#1d1d1d;color:#fff;display:grid;place-items:center}
+  .detail-actions.artist-actions .btn-follow span{display:none}
+  .detail-actions.artist-actions .btn-follow svg{display:block;width:20px;height:20px}
+  .detail-actions.artist-actions .btn-follow.following{background:#2c2c2c}
+  .detail-actions.artist-actions .btn-follow.following svg{transform:rotate(45deg)}
   .nav-btn.nav-small{padding:13px 12px;font-size:14px;color:#777}
   .nav-btn.nav-small svg{width:18px;height:18px}
   .side-label{padding:22px 12px 6px;font-size:11px;color:#666}
