@@ -1087,7 +1087,7 @@ html:not([data-theme="light"]) body{
   #topbar{padding:14px 16px 8px;gap:10px}
   #mobileHead{display:flex;align-items:center;gap:9px;margin-right:auto}
   #mobileHead{background:transparent}
-  #mobileHead img{width:72px;height:44px;object-fit:cover;background:transparent}
+  #mobileHead img{width:64px;height:44px;object-fit:cover;background:transparent}
   #mobileHead b{display:none}
   #btnStatsMobile{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#1d1d1d;color:#fff;flex:none}
   #btnStatsMobile svg{width:21px;height:21px}
