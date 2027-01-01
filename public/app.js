@@ -591,7 +591,7 @@ async function renderView(view, params){
       if (view === 'home'){
         const heroCtx = (d.sections || []).flatMap(s => s.items || []).filter(i => i.videoId).slice(0, 20).map(i => toTrack(i));
         const heroId = heroCtx.length ? reg({ ctx: heroCtx }) : '';
-        html += `<h1 class="view-title">Beranda</h1><section class="hero"><div><h2>Musik favoritmu,<br>selalu menemanimu.</h2><p>Nikmati lagu, lirik, dan antrean dalam satu tempat.</p><span class="hero-btns">${heroCtx.length ? `<button data-action="play-ctx" data-reg="${heroId}">${I.play} Putar sekarang</button>` : ''}<button class="hero-ghost" data-action="nav" data-view="moods">Jelajahi Mood &amp; Genre</button></span></div><div class="hero-art"><img src="/logo.svg" alt=""></div></section>`;
+        html += `<h1 class="view-title">Beranda</h1><section class="hero"><div><h2>Musik favoritmu,<br>selalu menemanimu.</h2><p>Nikmati lagu, lirik, dan antrean dalam satu tempat.</p><span class="hero-btns">${heroCtx.length ? `<button class="hero-play" data-action="play-ctx" data-reg="${heroId}">${(S.playing && S.current && heroCtx.some(t => t.videoId === S.current.videoId)) ? I.pause + ' Jeda' : I.play + ' Putar sekarang'}</button>` : ''}<button class="hero-ghost" data-action="nav" data-view="moods">Jelajahi Mood &amp; Genre</button></span></div><div class="hero-art"><img src="/logo.svg" alt=""></div></section>`;
       }
       if (view === 'home' && S.followedArtists.length){
         const fa = S.followedArtists[0];
@@ -1461,6 +1461,12 @@ function syncPlayUI(){
     const inCtx = d && d.ctx && S.current && d.ctx.some(t => t.videoId === S.current.videoId);
     const on = !!(inCtx && S.playing);
     b.innerHTML = (on ? I.pause : I.play) + ' ' + (on ? 'Jeda' : 'Putar');
+  });
+  document.querySelectorAll('.hero-play').forEach(b => {
+    const d = REG.get(Number(b.dataset.reg));
+    const inCtx = d && d.ctx && S.current && d.ctx.some(t => t.videoId === S.current.videoId);
+    const on = !!(inCtx && S.playing);
+    b.innerHTML = (on ? I.pause : I.play) + ' ' + (on ? 'Jeda' : 'Putar sekarang');
   });
   $('#btnPlay').setAttribute('aria-label', S.playing ? 'Jeda' : 'Putar');
   if ('mediaSession' in navigator){
