@@ -495,7 +495,7 @@ function navigate(view, params = {}, push = true){
   if (mt) mt.textContent = view === 'settings' ? 'Pengaturan' : 'Perpustakaan';
   S.viewPlaylistId = view === 'playlist' ? params.id : null;
   renderNav();
-  $('#content').scrollTop = 0;
+  $('#content').scrollTop = 0; const mn = $('#main'); if (mn) mn.scrollTop = 0;
   renderView(view, params);
 }
 window.addEventListener('resize', () => requestAnimationFrame(applyMarquee));
