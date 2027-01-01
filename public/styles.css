@@ -937,13 +937,13 @@ html:not([data-theme="light"]) body{
   #content{padding:20px 20px 124px 16px}
   body[data-view="browse"] #content,body[data-view="playlist"] #content{padding-top:84px}
   .view-title{font-size:32px;line-height:48px;margin:0 360px 24px 0;letter-spacing:-.02em}
-  .hero{min-height:280px;padding:44px;border-radius:28px}
-  .hero h2{font-size:36px}
+  .hero{min-height:190px;padding:28px 40px;border-radius:28px}
+  .hero h2{font-size:32px}
   .hero p{font-size:16px;line-height:1.55;max-width:520px}
   .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
   .hero-btns button{margin-top:0}
   .hero button.hero-ghost{background:rgba(255,255,255,.14);color:#fff}
-  .hero-art img{width:300px;height:300px;opacity:.16;transform:rotate(-10deg)}
+  .hero-art img{width:150px;height:150px;opacity:.16;transform:rotate(-10deg)}
   .section{margin:40px 0}
   .section-head h2{font-size:20px;font-weight:800}
   .type-tag{display:none}
