@@ -460,7 +460,7 @@ function renderNav(){
   $('#sidePlaylists').innerHTML = sideItems.slice(0, 4).join('') +
     (sideItems.length > 4 ? `<button class="side-pl" data-action="nav" data-view="playlists">${I.chevR}<span>Lihat semua playlist</span></button>` : '') +
     `<button class="side-pl" data-action="create-playlist">${I.plus}<span>Buat Playlist</span></button>`;
-  const mobile = mainNav;
+  const mobile = [mainNav[0], mainNav[3], mainNav[2], mainNav[1]];
   $('#bottomNav').innerHTML = mobile.map(n =>
     `<button class="${S.view === n.view ? 'active' : ''}" data-action="nav" data-view="${n.view}">${n.icon}${n.label}</button>`).join('');
   $('#btnBack').disabled = S.stackIdx <= 0;
