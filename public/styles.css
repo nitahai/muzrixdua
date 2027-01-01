@@ -1160,6 +1160,8 @@ html:not([data-theme="light"]) body{
   #toast{bottom:calc(172px + env(safe-area-inset-bottom))}
   /* pemutar penuh mobile: progress+kedua waktu di atas Pratinjau lirik */
   .fp-top{order:1}
+  #fullPlayer{padding-top:0}
+  #fullPlayer>.fp-top{position:sticky;top:0;left:0;right:0;margin:0 -24px 18px;padding:18px 24px 12px}
   .fp-cover{order:2}
   .fp-meta{order:3}
   .fp-controls{order:4;margin-bottom:18px}
