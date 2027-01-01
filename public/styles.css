@@ -937,7 +937,7 @@ html:not([data-theme="light"]) body{
   #content{padding:20px 20px 124px 16px}
   body[data-view="browse"] #content,body[data-view="playlist"] #content{padding-top:84px}
   .view-title{font-size:32px;line-height:48px;margin:0 360px 24px 0;letter-spacing:-.02em}
-  .hero{min-height:190px;padding:28px 40px;border-radius:28px}
+  .hero{background:linear-gradient(90deg,rgba(2,11,24,.55),rgba(2,11,24,.15) 55%,rgba(2,11,24,.05)),url("https://quranify.pro/_next/image?url=%2Fhome%2Fgifts%2Fbackground-natural.webp&w=1920&q=75") center/cover no-repeat;min-height:190px;padding:28px 40px;border-radius:28px}
   .hero h2{font-size:32px}
   .hero p{font-size:16px;line-height:1.55;max-width:520px}
   .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
