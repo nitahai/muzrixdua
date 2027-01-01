@@ -1092,6 +1092,8 @@ html:not([data-theme="light"]) body{
   body[data-view="home"] #btnSettings{display:none!important}
   body[data-view="liked"] #btnSettings,body[data-view="liked"] #btnProfile{display:none!important}
   #btnStatsMobile{margin-left:auto}
+  body[data-view="home"] #topbar{justify-content:flex-start}
+  #btnProfile:not([hidden]){background:#1d1d1d;margin-left:0}
   #btnProfile{background:#1d1d1d;color:#fff}
   #btnProfile img{width:100%;height:100%;object-fit:cover;border-radius:50%}
   body:not([data-view="home"]) #mobileHead,body:not([data-view="home"]) #btnStatsMobile{display:none}
