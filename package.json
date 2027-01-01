@@ -1,7 +1,7 @@
 {
-  "name": "musrix",
+  "name": "muzrixdua",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -9,7 +9,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "Musrix web player — UI Musrix di atas API YT-Music-Mod (server.js asli, tidak diubah).",
+  "description": "Muzrixdua web player \u2014 UI baru di atas API YT-Music-Mod.",
   "dependencies": {
     "express": "^5.2.1"
   }

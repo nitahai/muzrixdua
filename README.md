@@ -1,14 +1,19 @@
-# Muzrix — UI Baru (index2)
+# Muzrixdua
 
-Repo terpisah untuk UI baru Muzrix, dipisahkan dari repo index awal pada 1 Januari 2027.
-Index awal di muzrix.xyz tidak disentuh.
+UI baru Muzrix (sidebar melayang, hero gradasi biru, player kapsul blur
+floating, bottom navigation kapsul blur, loading shimmer) dengan fitur
+lengkap dari app.js: login/register dan sinkron akun, lagu disukai,
+playlist, riwayat, artis diikuti, album tersimpan, unduh MP3, lirik,
+antrean, statistik, dan Pengaturan penuh.
 
-## Isi
-- `public/index2.html`, `public/styles2.css`, `public/app2.js` — UI baru (shimmer + halaman Pengaturan), sama persis versi yang disetujui
-- `public/logo2.svg`, `public/logo-musrix.svg` — logo header + favicon
-- `server.js` + `api/index.js` — API yang sama seperti index awal (UI memanggil `/api/home`, `/api/charts`, `/api/moods`, `/api/search`, `/api/browse`, `/api/lyrics`); satu baris fallback diarahkan ke `index2.html`
-- `vercel.json` — `/` dan `/index2` membuka UI baru, `/api/*` ke server
-- `package.json`, `package-lock.json`, `.gitignore`
+- `public/index.html`, `public/styles.css`, `public/app.js` — UI + fitur
+- `public/logo.svg` — logo header/splash/login (tanpa lingkaran)
+- `public/logo-musrix.svg` — favikon dan ikon manifest
+- `public/manifest.webmanifest`, `public/sw.js` — PWA
+- `server.js` + `api/index.js` — API lagu (`/api/home`, `/api/charts`,
+  `/api/moods`, `/api/search`, `/api/browse`, `/api/lyrics`, dll.)
+- `vercel.json` — `/api/*` ke server, file statis dari `public/`,
+  rute lain (`/`, `/login`, `/settings`, ...) ke `public/index.html`
 
-## Catatan
-- Tombol Masuk mengarah ke `/index2/login` seperti versi sekarang; halaman login khusus UI baru belum dibuat.
+Akun dan analitik memakai Worker yang sama dengan Muzrix, jadi akun yang
+sudah ada bisa dipakai masuk di sini.

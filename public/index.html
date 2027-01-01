@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muzrix — Pemutar Musik Web</title>
+<meta name="description" content="Muzrix adalah pemutar musik web untuk mendengarkan lagu, melihat lirik, membuat playlist, mengikuti artis, dan menyimpan album favorit dalam satu tempat.">
+<meta name="keywords" content="Muzrix, pemutar musik, dengar lagu online, lirik lagu, playlist musik, album, artis">
+<meta name="author" content="Muzrix">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#020404">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Muzrix">
+<meta property="og:title" content="Muzrix — Pemutar Musik Web">
+<meta property="og:description" content="Dengarkan lagu, lihat lirik, buat playlist, ikuti artis, dan simpan album favoritmu di Muzrix.">
+<meta property="og:image" content="https://res.cloudinary.com/disb1xb5h/image/upload/v1797934339/banner-og-muzrix_l6iweg.png">
+<meta property="og:image:secure_url" content="https://res.cloudinary.com/disb1xb5h/image/upload/v1797934339/banner-og-muzrix_l6iweg.png">
+<meta property="og:image:alt" content="Banner Muzrix — Pemutar Musik Web">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Muzrix — Pemutar Musik Web">
+<meta name="twitter:description" content="Dengarkan lagu, lihat lirik, buat playlist, ikuti artis, dan simpan album favoritmu di Muzrix.">
+<meta name="twitter:image" content="https://res.cloudinary.com/disb1xb5h/image/upload/v1797934339/banner-og-muzrix_l6iweg.png">
+<meta name="twitter:image:alt" content="Banner Muzrix — Pemutar Musik Web">
+<meta name="application-name" content="Muzrix">
+<meta name="apple-mobile-web-app-title" content="Muzrix">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Muzrix","description":"Muzrix adalah pemutar musik web untuk mendengarkan lagu, melihat lirik, membuat playlist, mengikuti artis, dan menyimpan album favorit dalam satu tempat.","inLanguage":"id-ID","image":"https://res.cloudinary.com/disb1xb5h/image/upload/v1797934339/banner-og-muzrix_l6iweg.png"}
+</script>
+<link rel="icon" type="image/svg+xml" href="/logo-musrix.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/logo-musrix.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="no-track">
+<div id="app">
+  <aside id="sidebar" aria-label="Navigasi utama">
+    <a class="logo" href="/" aria-label="Muzrix Beranda"><img src="/logo.svg" alt="Muzrix"><b>Muzrix</b></a>
+    <nav id="sideNav"></nav>
+    <div class="side-label">Lainnya</div>
+    <nav id="sideLib"></nav>
+    <div class="side-label">Playlist Saya</div>
+    <nav id="sidePlaylists"></nav>
+    <button class="side-card" id="sideCard" data-action="auth-open" data-mode="login"></button>
+    <div class="side-foot">Muzrix — musik, lirik, dan antrean dalam satu tempat.</div>
+  </aside>
+
+  <main id="main">
+    <header id="topbar">
+      <button class="hist-btn" id="btnBack" aria-label="Kembali" title="Kembali"></button>
+      <button class="hist-btn" id="btnFwd" aria-label="Maju" title="Maju"></button>
+      <div id="searchWrap">
+        <span class="s-icon" id="searchIcon"></span>
+        <input id="searchInput" type="search" placeholder="Cari lagu, album, atau artis" autocomplete="off" aria-label="Cari lagu, album, atau artis">
+        <div id="suggest" role="listbox" aria-label="Saran pencarian"></div>
+      </div>
+      <div id="mobileTitle">Koleksi</div>
+      <button id="btnPanelShow" aria-label="Tampilkan panel" title="Tampilkan panel"></button>
+      <button id="btnSettings" aria-label="Pengaturan" title="Pengaturan"></button>
+      <button id="btnProfile" aria-label="Profil akun" title="Profil" hidden></button>
+    </header>
+    <div id="content" tabindex="-1"></div>
+  </main>
+
+  <aside id="panel" aria-label="Antrean dan lirik">
+    <div class="panel-tabs">
+      <button class="panel-tab" data-panel-tab="detail">Detail</button>
+      <button class="panel-tab" data-panel-tab="queue">Antrean</button>
+      <button class="panel-tab" data-panel-tab="lyrics">Lirik</button>
+      <button id="btnPanelExpand" aria-label="Perbesar panel" title="Perbesar panel"></button>
+      <button id="btnPanelHide" aria-label="Sembunyikan panel" title="Sembunyikan panel"></button>
+    </div>
+    <div id="panelBody"></div>
+  </aside>
+</div>
+
+<footer id="player" aria-label="Pemutar">
+  <div class="np">
+    <img id="npCover" alt="">
+    <div style="min-width:0;flex:1">
+      <div class="t" id="npTitle">Belum ada lagu</div>
+      <div class="a" id="npArtist">Pilih lagu untuk mulai memutar</div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="ctl-row">
+      <button class="ctl-btn" id="btnShuffle" aria-label="Acak" title="Acak"></button>
+      <button class="ctl-btn" id="btnPrev" aria-label="Sebelumnya" title="Sebelumnya"></button>
+      <button class="btn-play" id="btnPlay" aria-label="Putar" title="Putar"></button>
+      <button class="ctl-btn" id="btnNext" aria-label="Berikutnya" title="Berikutnya"></button>
+      <button class="ctl-btn" id="btnRepeat" aria-label="Ulangi" title="Ulangi"></button>
+    </div>
+    <div class="progress-row">
+      <span class="time" id="timeCur">0:00</span>
+      <input type="range" id="seekRange" min="0" max="1000" value="0" aria-label="Posisi lagu">
+      <span class="time" id="timeDur">0:00</span>
+    </div>
+  </div>
+  <div class="player-right">
+    <button class="heart-btn" id="npLike" aria-label="Sukai lagu ini" title="Sukai"></button>
+    <button class="ctl-btn" id="btnLyrics" aria-label="Lirik" title="Lirik"></button>
+    <button class="ctl-btn" id="btnQueue" aria-label="Antrean" title="Antrean"></button>
+    <button class="ctl-btn" id="btnPip" aria-label="Widget PiP" title="Widget PiP"></button>
+    <button class="ctl-btn" id="btnHq" aria-label="Kualitas HQ" title="Kualitas HQ">HQ</button>
+    <button class="ctl-btn" id="btnDownload" aria-label="Unduh MP3" title="Unduh MP3"></button>
+    <button class="ctl-btn" id="btnMute" aria-label="Bisukan" title="Bisukan"></button>
+    <input type="range" id="volRange" min="0" max="100" value="80" aria-label="Volume">
+  </div>
+  <div id="miniBtns">
+    <button class="heart-btn" id="miniLike" aria-label="Sukai lagu ini" title="Sukai"></button>
+    <button class="ctl-btn" id="miniPlay" aria-label="Putar atau jeda"></button>
+    <button class="ctl-btn" id="miniNext" aria-label="Berikutnya"></button>
+  </div>
+  <div id="miniProgress"><i id="miniBar"></i></div>
+</footer>
+
+<nav id="bottomNav" aria-label="Navigasi"></nav>
+
+<div id="fullPlayer" role="dialog" aria-label="Pemutar penuh">
+  <div class="fp-top">
+    <button class="ctl-btn" id="fpClose" aria-label="Tutup pemutar"></button>
+    <div class="from">Sedang memutar</div>
+    <button class="ctl-btn" id="fpMenu" aria-label="Menu lagu"></button>
+  </div>
+  <div class="fp-cover"><img id="fpCover" alt=""></div>
+  <div class="fp-meta">
+    <div style="min-width:0">
+      <div class="t" id="fpTitle">Belum ada lagu</div>
+      <div class="a" id="fpArtist"></div>
+    </div>
+    <button class="heart-btn" id="fpLike" aria-label="Sukai lagu ini"></button>
+  </div>
+  <div class="fp-progress">
+    <span class="time" id="fpCur">0:00</span>
+    <input type="range" id="fpSeek" min="0" max="1000" value="0" aria-label="Posisi lagu">
+    <span class="time" id="fpDur">0:00</span>
+  </div>
+  <div class="fp-controls">
+    <button class="ctl-btn" id="fpShuffle" aria-label="Acak"></button>
+    <button class="ctl-btn" id="fpPrev" aria-label="Sebelumnya"></button>
+    <button class="btn-play" id="fpPlay" aria-label="Putar atau jeda"></button>
+    <button class="ctl-btn" id="fpNext" aria-label="Berikutnya"></button>
+    <button class="ctl-btn" id="fpRepeat" aria-label="Ulangi"></button>
+  </div>
+  <div class="fp-tools">
+    <button class="ctl-btn" id="fpAddPlaylist" aria-label="Tambah ke playlist" title="Tambah ke playlist"></button>
+    <button class="ctl-btn" id="fpPip" aria-label="Widget PiP" title="Widget PiP"></button>
+    <button class="ctl-btn" id="fpDownload" aria-label="Unduh MP3" title="Unduh MP3"></button>
+  </div>
+  <div class="fp-tabs">
+    <button class="panel-tab" data-fp-tab="lyrics">Lirik</button>
+    <button class="panel-tab" data-fp-tab="queue">Antrean</button>
+  </div>
+  <div id="fpBody"></div>
+</div>
+
+<div id="modalWrap" role="dialog" aria-modal="true"><div class="modal" id="modalBox"></div></div>
+<div id="ytHolder" aria-hidden="true"><div id="ytPlayer"></div></div>
+<canvas id="pipCanvas" width="640" height="360" style="display:none"></canvas>
+<video id="pipVideo" playsinline style="position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none"></video>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="/app.js" defer></script>
+</body>
+</html>

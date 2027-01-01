@@ -946,7 +946,7 @@ app.get('/api/thumb', async (req, res) => {
   }
 });
 
-app.use((req, res) => res.sendFile(path.join(__dirname, 'public', 'index2.html')));
+app.use((req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
 const PORT = process.env.PORT || 3000;
 if (require.main === module) {

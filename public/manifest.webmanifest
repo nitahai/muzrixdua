@@ -1,0 +1,20 @@
+{
+  "name": "Muzrix",
+  "short_name": "Muzrix",
+  "description": "Muzrix adalah pemutar musik modern untuk mendengarkan lagu favorit, membuat playlist pribadi, menyimpan koleksi, dan menemukan rekomendasi musik baru setiap hari.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#020404",
+  "theme_color": "#020404",
+  "icons": [
+    {
+      "src": "/logo-musrix.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
