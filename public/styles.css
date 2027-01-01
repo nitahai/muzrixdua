@@ -1189,10 +1189,11 @@ html:not([data-theme="light"]) body{
   .fp-controls .btn-play{width:72px;height:72px;min-width:72px;min-height:72px;flex:0 0 72px;aspect-ratio:1;border-radius:50%}
   .fp-controls .btn-play svg{width:32px;height:32px;flex:none}
   /* Pengaturan mobile seperti referensi */
-  body[data-view="settings"] #searchWrap,body[data-view="settings"] #btnSettings,body[data-view="settings"] #btnProfile,body[data-view="settings"] #mobileTitle{display:none!important}
-  body[data-view="settings"] #content{padding-top:84px}
-  body[data-view="settings"] #content .view-title{display:flex;align-items:center;gap:12px;font-size:27px;font-weight:800;letter-spacing:-.02em;margin:6px 0 26px}
-  body[data-view="settings"] #content .view-title::before{content:"";width:42px;height:42px;flex:none;background:url(/logo.svg) center/cover no-repeat}
+  body[data-view="settings"] #searchWrap,body[data-view="settings"] #btnSettings,body[data-view="settings"] #btnProfile{display:none!important}
+  body[data-view="settings"] #topbar{justify-content:flex-start}
+  body[data-view="settings"] #mobileTitle{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;margin-right:auto}
+  body[data-view="settings"] #content{padding-top:92px}
+  body[data-view="settings"] #content .view-title{display:none!important}
   body[data-view="settings"] .set-list{gap:14px}
   body[data-view="settings"] .set-row,body[data-view="settings"] .set-link{background:#171717;border-radius:28px;padding:22px 20px;gap:16px}
   body[data-view="settings"] .set-row h3,body[data-view="settings"] .set-link h3{font-size:16.5px;font-weight:700}
