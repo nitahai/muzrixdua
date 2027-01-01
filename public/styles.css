@@ -976,7 +976,7 @@ html:not([data-theme="light"]) body{
   .pl-card{background:transparent;padding:0;border-radius:0}
   .pl-card:hover{background:transparent}
   .pl-card .cover{border-radius:14px;margin-bottom:12px}
-  #panel{margin-bottom:108px}
+  #panel{margin-bottom:0}
   #player{position:fixed;left:calc(16px + var(--sidebar-w) + 20px);right:16px;bottom:16px;margin:0;height:80px;z-index:60}
   body:has(#app.panel-open) #player{right:calc(340px + 36px)}
   .btn-play{background:transparent;color:#fff;width:48px;height:48px}
