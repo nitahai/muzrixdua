@@ -1094,6 +1094,9 @@ html:not([data-theme="light"]) body{
   #btnStatsMobile{margin-left:auto}
   body[data-view="home"] #topbar{justify-content:flex-start}
   #btnProfile:not([hidden]){background:#1d1d1d;margin-left:0}
+  #btnProfile:not([hidden]){width:44px;height:44px;flex:none}
+  .lib-logo{display:none}
+  .koleksi-mood{display:none}
   #btnProfile{background:#1d1d1d;color:#fff}
   #btnProfile img{width:100%;height:100%;object-fit:cover;border-radius:50%}
   body:not([data-view="home"]) #mobileHead,body:not([data-view="home"]) #btnStatsMobile{display:none}
