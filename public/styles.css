@@ -906,13 +906,13 @@ html:not([data-theme="light"]) body{
   #sidebar{padding:28px 24px}
   .logo{gap:10px;font-size:24px;font-weight:800;padding:0 0 38px}
   .logo img{width:28px;height:28px}
-  .nav-btn{gap:14px;padding:11px 12px;font-size:15px;font-weight:600;color:#8b8b8b;border-radius:12px}
+  .nav-btn{gap:14px;padding:15px 12px;font-size:15px;font-weight:600;color:#8b8b8b;border-radius:12px}
   .nav-btn svg{width:20px;height:20px}
   .nav-btn.active{background:transparent;color:#fff}
-  .nav-btn.nav-small{padding:8px 12px;font-size:14px;color:#777}
+  .nav-btn.nav-small{padding:13px 12px;font-size:14px;color:#777}
   .nav-btn.nav-small svg{width:18px;height:18px}
   .side-label{padding:22px 12px 6px;font-size:11px;color:#666}
-  .side-pl{gap:14px;padding:8px 12px;font-size:14px;color:#777;border-radius:12px}
+  .side-pl{gap:14px;padding:13px 12px;font-size:14px;color:#777;border-radius:12px}
   .side-pl svg{width:18px;height:18px}
   .side-card{margin-top:auto;display:flex;align-items:center;gap:12px;width:100%;background:transparent;border-radius:16px;padding:12px;text-align:left}
   .side-card:hover{background:rgba(255,255,255,.05)}
