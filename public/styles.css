@@ -1188,4 +1188,21 @@ html:not([data-theme="light"]) body{
   #fpBody{order:8}
   .fp-controls .btn-play{width:72px;height:72px;min-width:72px;min-height:72px;flex:0 0 72px;aspect-ratio:1;border-radius:50%}
   .fp-controls .btn-play svg{width:32px;height:32px;flex:none}
+  /* Pengaturan mobile seperti referensi */
+  body[data-view="settings"] #searchWrap,body[data-view="settings"] #btnSettings,body[data-view="settings"] #btnProfile,body[data-view="settings"] #mobileTitle{display:none!important}
+  body[data-view="settings"] #content{padding-top:84px}
+  body[data-view="settings"] #content .view-title{display:flex;align-items:center;gap:12px;font-size:27px;font-weight:800;letter-spacing:-.02em;margin:6px 0 26px}
+  body[data-view="settings"] #content .view-title::before{content:"";width:42px;height:42px;flex:none;background:url(/logo.svg) center/cover no-repeat}
+  body[data-view="settings"] .set-list{gap:14px}
+  body[data-view="settings"] .set-row,body[data-view="settings"] .set-link{background:#171717;border-radius:28px;padding:22px 20px;gap:16px}
+  body[data-view="settings"] .set-row h3,body[data-view="settings"] .set-link h3{font-size:16.5px;font-weight:700}
+  body[data-view="settings"] .set-row p,body[data-view="settings"] .set-link p{font-size:13.5px;color:#9a9a9a;line-height:1.45;margin-top:3px}
+  body[data-view="settings"] .profile-row{padding:20px}
+  body[data-view="settings"] .profile-ava{width:56px;height:56px;background:#262626;font-size:22px}
+  body[data-view="settings"] .profile-row .btn-white{padding:12px 22px;border-radius:999px;font-size:14.5px;font-weight:700;flex:none}
+  body[data-view="settings"] .profile-row .btn-ghost{border-radius:999px;padding:11px 18px;flex:none}
+  body[data-view="settings"] .import-setting{background:#fff;color:#000}
+  body[data-view="settings"] .import-setting p{color:#6b6b6b}
+  body[data-view="settings"] .import-setting .btn-ghost{background:#171717;color:#fff;border:none;border-radius:999px;padding:11px 18px;flex:none}
+  body[data-view="settings"] .set-link svg{width:24px;height:24px;color:#fff}
 }
