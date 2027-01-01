@@ -44,6 +44,7 @@ const I = {
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>',
   pencil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.5l3 3L8 19l-4 1 1-4L16.5 4.5z"/></svg>',
   library:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4z"/><path d="m11.5 3.6 2-.5a1 1 0 0 1 1.2.7l3.9 15.5a1 1 0 0 1-.7 1.2l-2 .5a1 1 0 0 1-1.2-.7L10.8 4.8a1 1 0 0 1 .7-1.2z"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c1.4-3.8 4.2-5.7 7.5-5.7s6.1 1.9 7.5 5.7"/></svg>',
 };
 
 /* ---------- state ---------- */
@@ -418,7 +419,7 @@ const LIB = [
 function syncProfileBtn(){
   const b = $('#btnProfile'); if (!b) return;
   const prof = getProfile();
-  if (!authToken()){ b.hidden = true; b.innerHTML = ''; return; }
+  if (!authToken()){ b.hidden = false; b.innerHTML = I.user; return; }
   b.hidden = false;
   b.innerHTML = prof.avatar ? `<img src="${esc(prof.avatar)}" alt="">`
     : esc((prof.username || store.get('authEmail','M') || 'M').charAt(0).toUpperCase());
@@ -459,9 +460,9 @@ function renderNav(){
   $('#sidePlaylists').innerHTML = sideItems.slice(0, 4).join('') +
     (sideItems.length > 4 ? `<button class="side-pl" data-action="nav" data-view="playlists">${I.chevR}<span>Lihat semua playlist</span></button>` : '') +
     `<button class="side-pl" data-action="create-playlist">${I.plus}<span>Buat Playlist</span></button>`;
-  const mobile = [NAV[0], NAV[1], NAV[2], LIB[0]];
+  const mobile = mainNav;
   $('#bottomNav').innerHTML = mobile.map(n =>
-    `<button class="${S.view === n.view ? 'active' : ''}" data-action="nav" data-view="${n.view}">${n.icon}${n.view === 'liked' ? 'Perpustakaan' : n.label}</button>`).join('');
+    `<button class="${S.view === n.view ? 'active' : ''}" data-action="nav" data-view="${n.view}">${n.icon}${n.label}</button>`).join('');
   $('#btnBack').disabled = S.stackIdx <= 0;
   $('#btnFwd').disabled = S.stackIdx >= S.stack.length - 1;
 }
@@ -538,6 +539,18 @@ function followedArtistsHTML(title){
       ${a.thumbnail ? `<img src="${esc(a.thumbnail)}" alt="">` : `<span class="artist-ava-fallback">${esc((a.name || 'A').slice(0,1).toUpperCase())}</span>`}
       <span class="artist-kind">Artis</span><b>${esc(a.name)}</b></button>`).join('') + `</div>`;
 }
+async function loadKoleksiMood(){
+  const box = document.getElementById('koleksiMood');
+  if (!box) return;
+  try{
+    const d = await apiCached('/api/moods');
+    box.innerHTML = (d.categories || []).map(cat => {
+      const id = reg({ mood: cat });
+      const bg = /^#[0-9a-f]{3,8}$/i.test(cat.color || '') ? cat.color : '#535353';
+      return `<button class="mood-tile" style="background:${bg}" data-action="open-mood" data-reg="${id}"><span>${esc(cat.title)}</span></button>`;
+    }).join('');
+  }catch{}
+}
 function koleksiSectionsHTML(){
   const parts = [];
   if (S.playlists.length || S.followedPlaylists.length || store.get('imported', []).length)
@@ -569,6 +582,10 @@ async function renderView(view, params){
         const heroCtx = (d.sections || []).flatMap(s => s.items || []).filter(i => i.videoId).slice(0, 20).map(i => toTrack(i));
         const heroId = heroCtx.length ? reg({ ctx: heroCtx }) : '';
         html += `<h1 class="view-title">Beranda</h1><section class="hero"><div><h2>Musik favoritmu,<br>selalu menemanimu.</h2><p>Nikmati lagu, lirik, dan antrean dalam satu tempat.</p><span class="hero-btns">${heroCtx.length ? `<button data-action="play-ctx" data-reg="${heroId}">${I.play} Putar sekarang</button>` : ''}<button class="hero-ghost" data-action="nav" data-view="moods">Jelajahi Mood &amp; Genre</button></span></div><div class="hero-art"><img src="/logo.svg" alt=""></div></section>`;
+      }
+      if (view === 'home' && S.followedArtists.length){
+        const fa = S.followedArtists[0];
+        html += `<section class="section artist-anda"><div class="section-head"><h2>Artis Anda</h2><button class="see-all" data-action="nav" data-view="artists">Lihat semua</button></div><div class="artist-anda-card">${fa.thumbnail ? `<img src="${esc(fa.thumbnail)}" alt="">` : ''}<div><h3>${esc(fa.name)}</h3><p>Artis yang kamu ikuti</p><button data-action="open-followed-artist" data-id="${esc(fa.id)}" data-title="${esc(fa.name)}">${I.play} Lanjut dengar</button></div></div></section>`;
       }
       if (view === 'home' && S.played.length){
         const ctx = S.played.slice(0, 20);
@@ -645,11 +662,12 @@ async function renderView(view, params){
       const isLib = view === 'liked' && window.innerWidth <= 760;
       const prof = getProfile();
       const libHead = isLib ? `<div class="lib-head">
-          <span class="lib-ava">${prof.avatar ? `<img src="${esc(prof.avatar)}" alt="">` : esc((prof.username || store.get('authEmail','M') || 'M').charAt(0).toUpperCase())}</span>
-          <h1>Perpustakaan</h1>
+          <img class="lib-logo" src="/logo.svg" alt="">
+          <h1>Koleksi</h1>
           <button class="lib-icon" data-action="create-playlist" aria-label="Buat playlist">${I.plus}</button>
           <button class="lib-icon" data-action="nav" data-view="settings" aria-label="Pengaturan">${I.gear}</button>
         </div>
+        <button class="lib-search" data-action="nav" data-view="search">${I.search}<span>Cari lagu, album, koleksi</span></button>
         <div class="lib-chips">
           <button class="chip active" data-action="lib-filter" data-lib="liked">Lagu Disukai</button>
           <button class="chip" data-action="lib-filter" data-lib="playlists">Playlist</button>
@@ -663,8 +681,8 @@ async function renderView(view, params){
       if (!list.length){
         c.innerHTML = (isLib ? libHead : `<h1 class="view-title">${title}</h1>`) + (isLib ? `<div data-lib-section="liked">` : '') + `<div class="${plSection ? '' : 'empty-center'}">` + emptyHTML(
           view === 'liked' ? 'Belum ada lagu disukai' : 'Belum ada riwayat',
-          view === 'liked' ? 'Tekan ikon hati pada lagu untuk menyimpannya di sini.' : 'Lagu yang kamu putar akan muncul di sini.') + `</div>` + (isLib ? `</div>` + plSection : (view === 'liked' ? koleksiSectionsHTML() : ''));
-        if (isLib) placeLibHead();
+          view === 'liked' ? 'Tekan ikon hati pada lagu untuk menyimpannya di sini.' : 'Lagu yang kamu putar akan muncul di sini.') + `</div>` + (isLib ? `</div>` + plSection + `<section class="section koleksi-mood"><div class="section-head"><h2>Jelajahi Koleksi</h2></div><div class="mood-grid" id="koleksiMood"></div></section>` : (view === 'liked' ? koleksiSectionsHTML() : ''));
+        if (isLib){ placeLibHead(); loadKoleksiMood(); }
         return;
       }
       const ctx = list.slice();
@@ -674,8 +692,8 @@ async function renderView(view, params){
           <button class="btn-play-big" data-action="play-ctx" data-reg="${playId}" aria-label="Putar semua">${I.play}</button>
           <button class="btn-ghost" data-action="shuffle-ctx" data-reg="${playId}">${I.shuffle} Acak</button>
         </div>
-        <div class="rows">${list.map((t,i) => rowHTML(t, i, ctx)).join('')}</div>` + (isLib ? `</div>` + plSection : (view === 'liked' ? koleksiSectionsHTML() : ''));
-      if (isLib) placeLibHead();
+        <div class="rows">${list.map((t,i) => rowHTML(t, i, ctx)).join('')}</div>` + (isLib ? `</div>` + plSection + `<section class="section koleksi-mood"><div class="section-head"><h2>Jelajahi Koleksi</h2></div><div class="mood-grid" id="koleksiMood"></div></section>` : (view === 'liked' ? koleksiSectionsHTML() : ''));
+      if (isLib){ placeLibHead(); loadKoleksiMood(); }
     }
     else if (view === 'artists'){
       c.innerHTML = `<h1 class="view-title">Artis Diikuti</h1>` + followedArtistsHTML('');
@@ -779,7 +797,7 @@ function browseHTML(d, params){
     if (kind === 'Artis' && h.description)
       html += `<div class="artist-bio">${esc(h.description)}</div><button class="readmore-btn artist-bio-btn" data-action="bio-more" data-reg="${reg({ bio: { title: h.title || params.title || '', thumbnail: h.thumbnail, description: h.description, subtitle: h.subtitle || '' } })}">Baca biografi</button>`;
     html += `
-      ${kind === 'Artis' ? '<div class="section-head"><h2>Lagu populer</h2></div>' : ''}
+      ${kind === 'Artis' ? `<button class="artist-search" data-action="nav" data-view="search">${I.search}<span>Cari lagu</span></button><div class="section-head"><h2>${tracks.length} lagu tersedia</h2></div>` : ''}
       <div class="rows-head"><span>#</span><span>Judul</span><span>Album</span><span>Durasi</span><span></span><span></span></div>
       <div class="rows">${tracks.map((t,i) => rowHTML(t, i, ctx, h.thumbnail)).join('')}</div>`;
   }
@@ -2583,6 +2601,8 @@ function setIcons(){
   $('#fpMenu').innerHTML = I.dots;
   $('#fpMenu').onclick = () => { if (S.current) trackMenuModal(S.current); };
   $('#btnSettings').innerHTML = I.gear;
+  const bs = $('#btnStatsMobile'); if (bs) bs.innerHTML = I.chart;
+  const mp = $('#miniPrev'); if (mp){ mp.innerHTML = I.prev; mp.onclick = e => { e.stopPropagation(); stepQueue(-1); }; }
   $('#btnPip').innerHTML = I.pip;
   $('#fpPip').innerHTML = I.pip;
   $('#fpAddPlaylist').innerHTML = I.listPlus;
