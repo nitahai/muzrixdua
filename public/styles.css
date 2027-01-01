@@ -1023,6 +1023,8 @@ html:not([data-theme="light"]) body{
   #volRange{display:block;width:100%;margin:16px 0 14px}
   #btnMuteToggle{width:100%;padding:10px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-size:13.5px;font-weight:650}
   #btnMuteToggle:hover{background:rgba(255,255,255,.14)}
+  .panel-tab:not(.active){background:rgba(255,255,255,.07);backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);border:1px solid transparent;color:#9aa3a8}
+  .panel-tab:not(.active):hover{background:rgba(255,255,255,.12);color:#fff}
   .np{gap:14px}
   #npCover{width:48px;height:48px;border-radius:50%}
   .np .t{font-size:15px;font-weight:700}
