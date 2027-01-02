@@ -1412,7 +1412,7 @@ function syncNowPlaying(){
   $('#npCover').src = cover;
   $('#fullPlayer').style.setProperty('--fp-bg', cover ? `url("${cover}")` : 'none');
   paintMiniPlayer(cover);
-  $('#npTitle').textContent = t ? t.title : 'Belum ada lagu';
+  setNpTitle(t ? t.title : 'Belum ada lagu');
   $('#npArtist').textContent = t ? t.artist : 'Pilih lagu untuk mulai memutar';
   $('#fpTitle').innerHTML = '<span>' + esc(t ? t.title : 'Belum ada lagu') + '</span>';
   $('#fpTitle').classList.add('marquee');
@@ -1448,6 +1448,19 @@ function syncLikeUI(){
     b.classList.toggle('liked', !!liked);
     b.title = liked ? 'Hapus dari Lagu Disukai' : 'Sukai';
   }
+}
+function setNpTitle(text){
+  const el = $('#npTitle'); if (!el) return;
+  el.classList.remove('scrolling');
+  el.innerHTML = '<span class="mq"><span>' + esc(text) + '</span></span>';
+  requestAnimationFrame(() => {
+    const mq = el.querySelector('.mq');
+    if (mq && mq.scrollWidth > el.clientWidth + 4){
+      mq.innerHTML += '<span>' + esc(text) + '</span>';
+      el.style.setProperty('--mq-dur', Math.max(8, mq.scrollWidth / 55) + 's');
+      el.classList.add('scrolling');
+    }
+  });
 }
 function syncPlayUI(){
   document.body.classList.toggle('is-playing', !!S.playing);
